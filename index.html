@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, nofollow">
 <title>Formulaires d'entretien LT</title>
 <meta name="claude:search" content="Démonstrateur des formulaires d'entretien des véhicules ferroviaires de La Traction, réunis dans une seule page. On choisit le véhicule puis le formulaire : test de frein ou protocole d'entretien périodique (PeP) des locomotives à vapeur. On coche chaque point (en ordre, défaut, non contrôlé), on note les mesures, on signe au doigt ou à la souris, et la page produit le protocole en PDF, nommé AAAAMMJJ_TF ou AAAAMMJJ_PEP suivi du véhicule. Page sobre à une colonne, pour téléphone et ordinateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +53,10 @@ h2 .no,h3 .no{color:var(--accent);font-size:24px;min-width:18px}
 .limite{margin:0;color:var(--discret);font-size:15px}
 label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:15px}
 input,select,textarea{font:400 18px/1.3 var(--texte);color:var(--encre);background:var(--champ);border:1px solid var(--trait);border-radius:4px;padding:10px 12px;width:100%;min-height:46px}
+/* Safari sur iPhone donne au champ date une largeur propre, qui le fait sortir de son cadre */
+input[type="date"]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%}
+input[type="date"]::-webkit-date-and-time-value{text-align:left}
+.deux>*{min-width:0}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .colonnes{grid-template-rows:auto auto;grid-auto-flow:column}
