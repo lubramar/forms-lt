@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="0.3 du 23.12.2026">
+<meta name="version" content="0.4 du 23.12.2026">
 <title>Formulaires d'entretien LT</title>
 <meta name="claude:search" content="Démonstrateur des formulaires d'entretien des véhicules ferroviaires de La Traction, réunis dans une seule page. On choisit le véhicule puis le formulaire : test de frein ou protocole d'entretien périodique (PeP) des locomotives à vapeur. On coche chaque point (en ordre, défaut, non contrôlé), on note les mesures, on signe au doigt ou à la souris, et la page produit le protocole en PDF, nommé AAAAMMJJ_TF ou AAAAMMJJ_PEP suivi du véhicule. Page sobre à une colonne, pour téléphone et ordinateur.">
 <style>
@@ -245,7 +245,7 @@ main.gem .deux.pts{grid-template-columns:1fr;grid-template-rows:none;grid-auto-f
 #version{margin:8px 0 0;text-align:center;color:var(--discret);font-size:14px;font-variant-numeric:tabular-nums}
 </style>
 <!-- Version et date : réglées en tête de construire_pages.py, écrites ici à la construction. -->
-<p id="version">Version 0.3 du 23.12.2026</p>
+<p id="version">Version 0.4 du 23.12.2026</p>
 
 </main>
 <script>/* pdf-lib 1.17.1 (MIT), incluse pour fonctionner sans connexion */
@@ -273,7 +273,7 @@ main.gem .deux.pts{grid-template-columns:1fr;grid-template-rows:none;grid-auto-f
 var $=function(id){return document.getElementById(id)};
 var avis=$("sans-script");if(avis)avis.remove();   // les scripts tournent : on retire l'avertissement
 var LOGO_LT=$("logo").src;
-var VERSION_APP="0.3 du 23.12.2026";   // version de cette page, jointe aux données de chaque protocole
+var VERSION_APP="0.4 du 23.12.2026";   // version de cette page, jointe aux données de chaque protocole
 var PEP={"pep_vapeur": {"titre": "PeP vapeur", "sous_titre": "Locomotives à vapeur", "vehicules": ["G14", "E164", "E206"], "sections": [{"titre": "Mécanique, tronc commun", "points": [{"no": 1, "titre": "Châssis et longerons", "items": [{"id": "i8", "lib": "Contrôle visuel", "type": "case", "ind": ""}]}, {"no": 2, "titre": "Bogies", "items": [{"id": "i9", "lib": "Fissures, corrosion", "type": "case", "ind": ""}]}, {"no": 3, "titre": "Suspensions, ressorts", "items": [{"id": "i11", "lib": "Contrôle", "type": "case", "ind": ""}, {"id": "i12", "lib": "Graissage des appuis", "type": "case", "ind": ""}]}, {"no": 4, "titre": "Timonerie de frein et sabots", "items": [{"id": "i13", "lib": "Visuel et contrôle de l'usure", "type": "case", "ind": ""}, {"id": "i14", "lib": "Tours de frein à main", "type": "mesure", "ind": "max 6 tours", "unite": "tours"}, {"id": "i15", "lib": "Contrôle des sabots", "type": "case", "ind": ""}, {"id": "i16", "lib": "Fixation des sabots", "type": "case", "ind": ""}, {"id": "i17", "lib": "Graissage", "type": "case", "ind": ""}]}, {"no": 5, "titre": "Essieux", "items": [{"id": "i18", "lib": "Corps de roues", "type": "case", "ind": ""}, {"id": "i19", "lib": "Bandes de roulement et bavure", "type": "case", "ind": ""}, {"id": "i20", "lib": "Boîtes d'essieux", "type": "case", "ind": "feutres et mèches"}, {"id": "i21", "lib": "Corrosion générale de l'axe", "type": "case", "ind": ""}]}, {"no": 6, "titre": "Attelages", "items": [{"id": "i22", "lib": "Valves contrôlées, révisées si besoin", "type": "case", "ind": ""}, {"id": "i24", "lib": "Poignées", "type": "case", "ind": ""}, {"id": "i25", "lib": "Système de verrouillage", "type": "case", "ind": ""}, {"id": "i26", "lib": "Graissage", "type": "case", "ind": ""}, {"id": "i27", "lib": "Boyaux et robinets de paralysage", "type": "case", "ind": ""}]}]}, {"titre": "Vapeur", "points": [{"no": 7, "titre": "Jeux des coulisses", "items": [{"id": "i29", "lib": "Coulisse HP côté chauffeur", "type": "mesure", "ind": "jeu max 0.8 mm", "unite": "mm"}, {"id": "i30", "lib": "Coulisse HP côté mécanicien", "type": "mesure", "ind": "jeu max 0.8 mm", "unite": "mm"}, {"id": "i31", "lib": "Coulisse BP côté chauffeur", "type": "mesure", "ind": "jeu max 0.8 mm", "unite": "mm", "veh": ["E164", "E206"]}, {"id": "i32", "lib": "Coulisse BP côté mécanicien", "type": "mesure", "ind": "jeu max 0.8 mm", "unite": "mm", "veh": ["E164", "E206"]}]}, {"no": 8, "titre": "Paliers des bielles motrices", "items": [{"id": "i33", "lib": "Bielle HP côté chauffeur", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm"}, {"id": "i34", "lib": "Bielle HP côté mécanicien", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm"}, {"id": "i35", "lib": "Bielle BP côté chauffeur", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm", "veh": ["E164", "E206"]}, {"id": "i36", "lib": "Bielle BP côté mécanicien", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm", "veh": ["E164", "E206"]}]}, {"no": 9, "titre": "Paliers des bielles d'accouplement", "items": [{"id": "i37", "lib": "Bielle HP côté chauffeur", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm"}, {"id": "i38", "lib": "Bielle HP côté mécanicien", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm"}, {"id": "i39", "lib": "Bielle BP côté chauffeur", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm", "veh": ["E164", "E206"]}, {"id": "i40", "lib": "Bielle BP côté mécanicien", "type": "mesure", "ind": "jeu max 0.2 mm", "unite": "mm", "veh": ["E164", "E206"]}]}, {"no": 10, "titre": "Cendrier et boîte à fumée", "items": [{"id": "i41", "lib": "Cendrier, étanchéité des trappes, ouvertures et fonctionnement, pare-étincelles", "type": "case", "ind": ""}]}, {"no": 11, "titre": "À chaud", "items": [{"id": "i42", "lib": "Fonctionnement des soupapes de sécurité", "type": "case", "ind": ""}, {"id": "i43", "lib": "Fonctionnement des niveaux d'eau", "type": "case", "ind": ""}, {"id": "i44", "lib": "Fonctionnement de l'injecteur côté chauffeur", "type": "case", "ind": ""}, {"id": "i45", "lib": "Fonctionnement de l'injecteur côté mécanicien", "type": "case", "ind": ""}]}]}]}};                       // définitions des PeP, tirées du tableau des points
 var VEHICULES=["G14","E164","E206","Gem122","Gem401","CFe601","Ct702","Tm10","B771","BC773","BC774","BC775","BC776","Wr777","C778","Br779","J316","X827"];
 var CARTES=[
@@ -467,8 +467,8 @@ async function construire(v){
   if(v.signaturePng){var im=await doc.embedPng(v.signaturePng),k=Math.min(230/im.width,56/im.height);
     p.drawImage(im,{x:313+(240-im.width*k)/2,y:96+(64-im.height*k)/2,width:im.width*k,height:im.height*k})}
   p.drawLine({start:{x:G0,y:78},end:{x:RR,y:78},thickness:.5,color:noir});
-  tx(G0,64,"La Traction, MOD_TF_LT v2.0, projet du 08.12.2026 (remplace la version du 31.01.13). Protocole saisi sur formulaire.",{taille:8,gris:true});
-  var donnees={formulaire:"TF",modele:"MOD_TF_LT v2.0-projet",application:VERSION_APP,vehicule:v.vehicule,date:v.dateIso,controleur:v.controleur,mesures_bar:{},remarques:v.remarques,signe:!!v.signaturePng};
+  tx(G0,64,"La Traction, test de frein. Formulaire version "+VERSION_APP+" (remplace la feuille du 31.01.13).",{taille:8,gris:true});
+  var donnees={formulaire:"TF",modele:"Test de frein",application:VERSION_APP,vehicule:v.vehicule,date:v.dateIso,controleur:v.controleur,mesures_bar:{},remarques:v.remarques,signe:!!v.signaturePng};
   MESURES.forEach(function(m){donnees.mesures_bar[m]=v[m]});
   if(v.deux)DEUX.forEach(function(m){donnees.mesures_bar[m+"_p2"]=v[m+"_p2"]});
   doc.setTitle("Contrôle périodique des freins "+propre(v.vehicule,F)+" "+v.dateTexte);doc.setAuthor(propre(v.controleur,F));
@@ -536,7 +536,7 @@ async function construirePep(v,def){
     p.drawImage(im,{x:313+(240-im.width*k)/2,y:y-76+(64-im.height*k)/2,width:im.width*k,height:im.height*k})}
   var pages=doc.getPages();
   pages.forEach(function(pg,n){p=pg;p.drawLine({start:{x:G0,y:52},end:{x:RR,y:52},thickness:.5,color:noir});
-    tx(G0,40,"La Traction, "+def.titre+", démonstrateur du 08.12.2026 (points des modèles de 2014, non révisés)",{taille:8,gris:true});
+    tx(G0,40,"La Traction, "+def.titre+". Formulaire version "+VERSION_APP+", démonstrateur (points des modèles de 2014, non révisés).",{taille:8,gris:true});
     tx(RR,40,"page "+(n+1)+"/"+pages.length,{taille:8,gris:true,droite:true})});
   var donnees={formulaire:"PEP",modele:def.titre+" (démonstrateur)",application:VERSION_APP,vehicule:v.vehicule,date:v.dateIso,controleur:v.controleur,points:[],remarques:v.remarques,signe:!!v.signaturePng};
   def.sections.forEach(function(s){s.points.forEach(function(pt){pt.items.forEach(function(i){if(i.veh&&i.veh.indexOf(v.vehicule)<0)return;
